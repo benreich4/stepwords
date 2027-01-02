@@ -70,21 +70,23 @@ function getNextId(puzzleDir) {
   return String(maxId + 1);
 }
 
-function getScheduleStartDate(index) {
-  if (!index.length) {
+function getTodayIsoInET() {
+  try {
+    return new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/New_York',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).format(new Date());
+  } catch {
     return new Date().toISOString().split('T')[0];
   }
-  const dates = index.map(entry => entry.date).filter(Boolean);
-  if (dates.length === 0) {
-    return new Date().toISOString().split('T')[0];
-  }
-  const latestDate = dates.sort((a, b) => b.localeCompare(a))[0];
-  return addDaysISO(latestDate, 1);
 }
 
 function getNextFittingDate(index, allowedWeekdays) {
   const taken = new Set(index.map((e) => e.date).filter(Boolean));
-  let candidate = getScheduleStartDate(index);
+  // Earliest valid open slot (fills gaps before later-scheduled dates)
+  let candidate = getTodayIsoInET();
 
   for (let i = 0; i < 800; i++) {
     const dow = parseLocalISODate(candidate).getDay();
