@@ -8,6 +8,11 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
+    "merge-wordlist": "node scripts/merge-wordlists.mjs",
+    "deploy": "bash deploy.sh",
+    "deploy:puzzles": "bash deploy-puzzles.sh",
+    "sync": "bash deploy.sh --sync-only",
+    "build:sync": "npm run build && npm run sync",
     "generate-video": "node scripts/generate-autosolve-video.mjs",
     "setup-youtube": "node scripts/setup-youtube-auth.mjs"
   },
